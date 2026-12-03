@@ -23,7 +23,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: "Close superseded flow-app deploy PRs (GITHUB_TOKEN, like prod)"
-        uses: GlueOps/github-actions-cleanup-deployment-prs@f1d41d11f93a5dcb86fc04bcb534951a0143a3cf # main
+        uses: GlueOps/github-actions-cleanup-deployment-prs@e81deb881c6c9616c2334b66cf230e4d5abc02d9 # main
         with:
           pr_number: ${{ github.event.pull_request.number }}
           gh_token: ${{ secrets.GITHUB_TOKEN }}
