@@ -31,7 +31,7 @@ There are **two suites**:
   (a `release` triggers bump → the deploy PR's `pull_request` event triggers cleanup),
   which the deterministic suite can't. It additionally proves bump computes the tag from
   the **release name** (not the SHA fallback) and that cleanup runs off a **real event**,
-  not a synchronous input. Hourly (offset to :30); tests `@main`, and **serialized with the
+  not a synchronous input. Hourly (offset to :30); tests the latest action **releases**, and **serialized with the
   deterministic suite** so the two never overlap. See [TESTING.md §11](./TESTING.md).
 
 ## Running it
