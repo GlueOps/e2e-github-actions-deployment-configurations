@@ -347,7 +347,8 @@ Both suites share the repo, so isolation is deliberate:
   trigger-and-skip on the very PR that adds it, which conveniently confirms the
   `update-flow-app-` gate.) Merge first, then dispatch `full-flow.yml` to see the full
   cascade live.
-- **It tests `@main` of both actions**, by design (post-merge / scheduled confidence). To
+- **It tests the latest released version of both actions** (SHA-pinned in `full-flow-bump.yml` /
+  `full-flow-cleanup.yml` with a `# vX.Y.Z` comment, so Renovate bumps them on each release). To
   validate an *unmerged* action change, use `e2e.yml`'s `bump_ref` / `cleanup_ref` — the
   event cascade can't thread a per-run ref through a `release` payload.
 - **Tags must stay valid container tags** (lowercase `[a-z0-9-]`) so `sanitizeTag` is

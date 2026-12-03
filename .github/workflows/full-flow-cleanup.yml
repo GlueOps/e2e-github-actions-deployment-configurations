@@ -8,7 +8,8 @@ name: full-flow-cleanup
 # Gated to flow-app branches only, so it never runs on the deterministic e2e.yml suite's
 # own App-authored PRs (test-app / other-app). Cleanup is safe either way (it only ever
 # touches marker'd, superseded, same-app+env PRs), but scoping keeps the two suites from
-# interleaving. Always runs cleanup@main; use e2e.yml's cleanup_ref to test an unmerged change.
+# interleaving. Runs the latest cleanup release (SHA-pinned); use e2e.yml's cleanup_ref to test
+# an unmerged change.
 on:
   pull_request:
     types: [opened, reopened, synchronize]
@@ -23,7 +24,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: "Close superseded flow-app deploy PRs (GITHUB_TOKEN, like prod)"
-        uses: GlueOps/github-actions-cleanup-deployment-prs@f1d41d11f93a5dcb86fc04bcb534951a0143a3cf # main
+        uses: GlueOps/github-actions-cleanup-deployment-prs@354929c7fffd17004bfb05a97a9c5e3ea893674b # v1.0.2
         with:
           pr_number: ${{ github.event.pull_request.number }}
           gh_token: ${{ secrets.GITHUB_TOKEN }}

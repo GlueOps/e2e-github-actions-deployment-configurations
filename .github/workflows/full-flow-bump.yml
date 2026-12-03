@@ -7,8 +7,9 @@ name: full-flow-bump
 # tag from the RELEASE NAME (not the sha fallback the deterministic e2e.yml always gets)
 # and opens a deploy PR against flow-app/prod in this same repo.
 #
-# Always runs bump@main — this suite validates merged/main behaviour through the real
-# event cascade. To validate an UNMERGED bump change, use e2e.yml's bump_ref input.
+# Runs the latest bump RELEASE (SHA-pinned; Renovate bumps it on each release) — this suite
+# validates released behaviour through the real event cascade. To validate an UNMERGED bump
+# change, use e2e.yml's bump_ref input.
 on:
   release:
     types: [published]
@@ -23,7 +24,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: "Bump flow-app/prod from the release tag (opens a deploy PR)"
-        uses: GlueOps/github-actions-bump-deployment-tag@5505ab25583ca128e85bbaba0c76e52fc75b8118 # main
+        uses: GlueOps/github-actions-bump-deployment-tag@5cd80a83beb0680387da5d763d2f281f624160f8 # v1.0.1
         with:
           ENV: prod
           CREATE_PR: "true"
